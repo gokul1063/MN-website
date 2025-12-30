@@ -1,3 +1,5 @@
+import  { Config } from "tailwindcss"
+
 export default {
   content: [
     './index.html',
@@ -5,10 +7,27 @@ export default {
   ],
   theme: {
     extend: {
+
+      keyframes: {
+        productsScroll: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+
+      animation: {
+        'products-scroll': 'productsScroll 35s linear infinite',
+        "fade-up": "fadeUp 600ms ease-out forwards",
+      },
+
       colors : {
          primary: {
-            DEFAULT: '#A64D4D',      // Primary brand color
-            light: '#C67D7D',        // Lighter variant
+            DEFAULT: '[#A64D4D]',      // Primary brand color
+            light: '[#C67D7D]',        // Lighter variant
             dark: '#8A3A3A',         // Darker variant
             hover: '#7A2E2E',        // Hover state
           },
