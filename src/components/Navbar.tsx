@@ -6,11 +6,11 @@ const Navbar = () => {
     <header className="w-full bg-background border-b border-border z-50">
       <Container>
         <div className="w-full h-16 flex items-center justify-between">
-          <div className="text-xl font-semibold text-primary">
+          <div className="text-xl font-semibold text-[#8A3A3A] ">
             FPIP LIMITED
           </div>
             <nav className="flex gap-6">
-              <a className="relative group cursor-pointer text-text">
+              <a className="p-2 relative group cursor-pointer text-[#8A3A3A] font-semibold">
                 Home
                 <span
                   className="
@@ -24,7 +24,7 @@ const Navbar = () => {
                 />
               </a>
 
-              <a className="relative group cursor-pointer text-text">
+              <a className="p-2 relative group cursor-pointer text-[#8A3A3A] font-semibold">
                 Products
                 <span
                   className="
@@ -38,7 +38,7 @@ const Navbar = () => {
                 />
               </a>
 
-              <a className="relative group cursor-pointer text-text">
+              <a className="p-2 relative group cursor-pointer text-[#8A3A3A] font-semibold">
                 Features
                 <span
                   className="
@@ -52,7 +52,7 @@ const Navbar = () => {
                 />
               </a>
 
-              <a className="relative group cursor-pointer text-text">
+              <a className="p-2 relative group cursor-pointer text-[#8A3A3A] font-semibold">
                 About
                 <span
                   className="

@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 
-/* TIMING */
-const HOLD_DURATION = 2500;
-const ANIM_DURATION = 600;
+const INTERVAL = 5000; // ms
+const ANIM_DURATION = 700;
 
-/* DATA (unchanged shape) */
 const heroStates = [
   {
-    background: "bg-[#CBB89D]",
+    background: "#8A3A3A",
     right: {
       title: "Impact at Scale",
       items: [
@@ -18,7 +16,7 @@ const heroStates = [
     },
   },
   {
-    background: "bg-[#D6C6AD]",
+    background: "#153A50",
     right: {
       title: "Built for Industry",
       items: [
@@ -29,7 +27,7 @@ const heroStates = [
     },
   },
   {
-    background: "bg-[#E1D4BE]",
+    background: "#524B49",
     right: {
       title: "Future Ready",
       items: [
@@ -43,92 +41,91 @@ const heroStates = [
 
 const Hero = () => {
   const [index, setIndex] = useState(0);
-
   const count = heroStates.length;
 
+  /* AUTO SLIDE — PRODUCT STYLE */
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIndex((i) => (i + 1) % count);
-    }, HOLD_DURATION);
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % count);
+    }, INTERVAL);
 
-    return () => clearTimeout(timer);
-  }, [index]);
+    return () => clearInterval(timer);
+  }, [count]);
 
   return (
     <section className="relative h-screen overflow-hidden">
-      {/* BACKGROUND (STATIC OR SOFT CHANGE) */}
+
+      {/* BACKGROUND TRACK */}
       <div
-        className={`absolute inset-0 transition-colors duration-700 ${heroStates[index].background}`}
-      />
+        className="absolute inset-0 flex"
+        style={{
+          transform: `translateX(-${index * 100}vw)`,
+          transition: `transform ${ANIM_DURATION}ms cubic-bezier(0.4,0,0.2,1)`,
+        }}
+      >
+        {heroStates.map((s, i) => (
+          <div
+            key={i}
+            className="min-w-full h-full"
+            style={{ background: s.background }}
+          />
+        ))}
+      </div>
 
       {/* CONTENT */}
-      <div className="relative z-10 h-full w-full mx-auto px-6 flex">
-        {/* LEFT — STATIC */}
-        <div className="w-[60%] flex flex-col justify-center pr-20 pl-20 text-text-inverse">
+      <div className="relative z-10 h-full flex px-20">
 
-          <span className="text-xs tracking-widest uppercase text-secondary underline underline-offset-4 decoration-secondary/70">
+        {/* LEFT — STATIC */}
+        <div className="w-[60%] flex flex-col justify-center ">
+          <span className="text-xs tracking-widest uppercase text-white underline underline-offset-4">
             FPIP limited
           </span>
 
-          <h1 className="mt-6 text-7xl font-bold leading-tight">
+          <h1 className="mt-6 text-7xl font-bold leading-tight text-white">
             HELPING INDUSTRIES
-            <br />
-          <h1 className="mt-6 text-4xl font-bold leading-tight">
+          </h1>
+
+          <h2 className="mt-4 text-4xl font-bold text-white">
             IN SPECIALISED ELECTIONS
-          </h1>
-
-          </h1>
-
+          </h2>
         </div>
 
-        {/* RIGHT — OVERLAPPING CARD STACK */}
-        <div className="w-[40%] relative flex items-center pl-20">
-          {heroStates.map((state, i) => {
-            const isActive = i === index;
-            const depth = (count + i - index) % count;
+        {/* RIGHT — SLIDER */}
+        <div className="w-[40%] overflow-hidden flex items-center">
 
-            return (
+          <div
+            className="flex"
+            style={{
+              transform: `translateX(-${index * 100}%)`,
+              transition: `transform ${ANIM_DURATION}ms cubic-bezier(0.4,0,0.2,1)`,
+            }}
+          >
+            {heroStates.map((state, i) => (
               <div
                 key={i}
-                className="
-                  absolute right-0
-                  w-full max-w-[80%]
-                  rounded-xl
-                  bg-black
-                  backdrop-blur-md
-                  p-8
-                  overflow-hidden
-                  will-change-transform
-                  text-white
-                  
-                "
-                style={{
-                  zIndex: isActive ? 30 : 20 - depth,
-                  transform: isActive
-                    ? "translateX(0)"
-                    : `translateX(${depth * 48}px)`,
-                  transition: `transform ${ANIM_DURATION}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-
-                }}
+                className="min-w-full flex justify-center"
               >
-                <h2 className="text-2xl font-semibold mb-8 text-text-inverse">
-                  {state.right.title}
-                </h2>
+                <div className="w-[80%] rounded-xl p-8 text-white">
+                  <h2 className="text-2xl font-semibold mb-8">
+                    {state.right.title}
+                  </h2>
 
-                <ul className="space-y-6 text-text-light">
-                  {state.right.items.map((item, j) => (
-                    <li key={j}>
-                      <span className="text-3xl font-bold text-secondary">
-                        {item.value}
-                      </span>
-                      <br />
-                      {item.label}
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="space-y-6 text-text-light">
+                    {state.right.items.map((item, j) => (
+                      <li key={j}>
+                        <span className="text-3xl font-bold text-secondary">
+                          {item.value}
+                        </span>
+                        <br />
+                        {item.label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
+
         </div>
       </div>
     </section>

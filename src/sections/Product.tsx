@@ -58,6 +58,7 @@ const Product: React.FC = () => {
           <div className="max-w-4xl">
             <h2 className="text-4xl md:text-5xl font-semibold text-text leading-tight">
               Enabling industries to be more sustainable and
+              <br />
               resource-efficient
             </h2>
 
@@ -123,7 +124,7 @@ const Product: React.FC = () => {
         
         {/* CTA */}
         <div className="mt-5">
-          <button className="inline-flex items-center gap-2 rounded-full bg-[#A64D4D] px-6 py-3 text-sm font-medium text-text-inverse hover:bg-primary-hover transition">
+          <button className="inline-flex items-center gap-2 rounded-full bg-[#A64D4D] px-6 py-3 text-sm font-medium text-text-inverse hover:bg-primary-hover transition font-semibold">
             Explore all industries
             <span className="text-lg">→</span>
           </button>
